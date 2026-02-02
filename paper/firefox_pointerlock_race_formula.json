@@ -1,0 +1,8 @@
+{
+  "traces": [
+    "forall",
+    "forall"
+  ],
+  "traj": "exists",
+  "p": "G(\n  (\n    (act_1 == act_2)\n    and\n    (top_origin_1 == top_origin_2)\n  )\n  ->\n  (\n    (obs_owner_1 == obs_owner_2)\n    and\n    (obs_hidden_1 == obs_hidden_2)\n  )\n)\nand\nG( ptrlock_active_1 -> (ptrlock_owner_1 == top_origin_1) )\nand\nG( ptrlock_active_2 -> (ptrlock_owner_2 == top_origin_2) )"
+}

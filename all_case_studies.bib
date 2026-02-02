@@ -1,0 +1,146 @@
+@misc{cve2023_52689_scarlett2,
+  title        = {Linux kernel: ALSA scarlett2 missing mutex lock around meter-level read (CVE-2023-52689)},
+  howpublished = {\url{https://nvd.nist.gov/vuln/detail/cve-2023-52689}},
+  year         = {2023},
+  note         = {NVD references kernel.org patch commits; checkout the parent of the referenced fix commits for vulnerable code.},
+  urldate      = {2026-01-26}
+}
+
+@misc{cve2024_46678_bonding_ipsec_lock,
+  title        = {Linux kernel: bonding: change ipsec_lock from spinlock to mutex (CVE-2024-46678)},
+  howpublished = {\url{https://lists.openwall.net/linux-cve-announce/2024/09/13/53}},
+  year         = {2024},
+  month        = {09},
+  note         = {linux-cve-announce post includes commit links (upstream+stable) and diffs.},
+  urldate      = {2026-01-26}
+}
+
+@misc{cve2022_50426_remoteproc_imx_dsp,
+  title        = {Linux kernel: remoteproc imx_dsp_rproc add mutex protection for workqueue (CVE-2022-50426)},
+  howpublished = {\url{https://nvd.nist.gov/vuln/detail/cve-2022-50426}},
+  year         = {2022},
+  note         = {NVD references kernel.org patch commits; vulnerable code is the parent of those commits.},
+  urldate      = {2026-01-26}
+}
+
+@misc{cve2024_46693_pmic_glink,
+  title        = {Linux kernel: qcom pmic_glink initialization race (CVE-2024-46693)},
+  howpublished = {\url{https://lists.openwall.net/linux-cve-announce/2024/09/13/45}},
+  year         = {2024},
+  month        = {09},
+  note         = {linux-cve-announce post includes upstream/stable commit links and diffs.},
+  urldate      = {2026-01-26}
+}
+
+@misc{cve2024_46734_btrfs_directio_fsync,
+  title        = {Linux kernel: btrfs race between direct IO write and fsync (CVE-2024-46734)},
+  howpublished = {\url{https://lists.openwall.net/linux-cve-announce/2024/09/30/40}},
+  year         = {2024},
+  month        = {09},
+  note         = {linux-cve-announce post includes commit links (upstream+stable) and diffs.},
+  urldate      = {2026-01-26}
+}
+
+@misc{cve2025_21729_rtw89_cancel_scan,
+  title        = {Linux kernel: rtw89 race in cancel_hw_scan (CVE-2025-21729)},
+  howpublished = {\url{https://nvd.nist.gov/vuln/detail/cve-2025-21729}},
+  year         = {2025},
+  note         = {NVD references stable commits a946e3da..., 3931263d..., 11b846db..., fbb778b3... with diffs.},
+  urldate      = {2026-01-26}
+}
+
+@misc{cve2024_44991_tcp_exit_batch_mutex,
+  title        = {Linux kernel: tcp: add locking around tcp_sk_exit_batch (CVE-2024-44991)},
+  howpublished = {\url{https://nvd.nist.gov/vuln/detail/cve-2024-44991}},
+  year         = {2024},
+  note         = {NVD references stable commits (070c5f60..., 105d0c7c..., 26e71305...) and upstream commit 565d1216...},
+  urldate      = {2026-01-26}
+}
+
+@misc{cve2025_38323_atm_lec_mutex,
+  title        = {Linux kernel: net/atm: add lec_mutex to fix lane_ioctl race (CVE-2025-38323)},
+  howpublished = {\url{https://nvd.nist.gov/vuln/detail/cve-2025-38323}},
+  year         = {2025},
+  note         = {NVD references stable commits including 019a4341... and related backports.},
+  urldate      = {2026-01-26}
+}
+
+@misc{cve2025_38324_ila_mutex,
+  title        = {Linux kernel: ila serialize calls to nf_register_net_hooks (CVE-2025-38324)},
+  howpublished = {\url{https://git.zx2c4.com/wireguard-linux/commit/?id=cd6118608d8ae49a5085aedc4f4e74914b2af77a}},
+  year         = {2025},
+  note         = {Mirror of upstream Linux kernel commit with diff; vulnerable code is the parent commit.},
+  urldate      = {2026-01-26}
+}
+
+@misc{cve2024_44965_intel_iommu_iopf_lock,
+  title        = {Linux kernel: intel-iommu IOPF device release race (CVE-2024-44965)},
+  howpublished = {\url{https://www.wrlinux.com/security/CVE-2024-44965}},
+  year         = {2024},
+  note         = {Security bulletin aggregating the fixing kernel commits; use linked commits to retrieve the exact vulnerable revision.},
+  urldate      = {2026-01-26}
+}
+
+@misc{doherty2004_snark_deque,
+  title        = {DCAS is not a Silver Bullet (SNARK deque algorithm)},
+  howpublished = {\url{https://doi.org/10.1145/1007912.1007944}},
+  year         = {2004},
+  note         = {Algorithm and pseudocode in the paper; the model is derived from the published algorithm.},
+  urldate      = {2026-01-26}
+}
+
+@misc{cve2024_35999_smb3_channel_lock,
+  title        = {Linux kernel: smb3 missing lock when picking channel (CVE-2024-35999)},
+  howpublished = {\url{https://git.kernel.org/stable/c/0fcf7e219448e937681216353c9a58abae6d3c2e}},
+  year         = {2024},
+  note         = {Stable commit with diff; vulnerable code is parent revision.},
+  urldate      = {2026-01-26}
+}
+
+@misc{cve2023_32256_ksmbd,
+  title        = {Linux kernel: ksmbd concurrency bug / use-after-free (CVE-2023-32256)},
+  howpublished = {\url{https://nvd.nist.gov/vuln/detail/cve-2023-32256}},
+  year         = {2023},
+  note         = {NVD references upstream/stable patches; checkout parent of those commits.},
+  urldate      = {2026-01-26}
+}
+
+@misc{cve2024_35950_drm_client,
+  title        = {Linux kernel: drm client modeset race / improper locking (CVE-2024-35950)},
+  howpublished = {\url{https://nvd.nist.gov/vuln/detail/cve-2024-35950}},
+  year         = {2024},
+  note         = {NVD references upstream/stable patches; checkout parent of those commits.},
+  urldate      = {2026-01-26}
+}
+
+@misc{cve2023_33951_vmwgfx,
+  title        = {Linux kernel: vmwgfx GEM object improper locking / race (CVE-2023-33951)},
+  howpublished = {\url{https://bugzilla.redhat.com/show_bug.cgi?id=2218195}},
+  year         = {2023},
+  note         = {Red Hat issue tracking includes patch references for vmwgfx GEM locking fixes.},
+  urldate      = {2026-01-26}
+}
+
+@misc{cve2024_41012_file_locking,
+  title        = {Linux kernel: file-locking race (CVE-2024-41012)},
+  howpublished = {\url{https://bugzilla.redhat.com/show_bug.cgi?id=2302537}},
+  year         = {2024},
+  note         = {Red Hat tracking references upstream commits/patches for the file-locking race.},
+  urldate      = {2026-01-26}
+}
+
+@misc{cve2021_24000_firefox_pointerlock,
+  title        = {Mozilla Firefox: Pointer Lock race condition (CVE-2021-24000 / Bug 1694698)},
+  howpublished = {\url{https://bugzilla.mozilla.org/show_bug.cgi?id=1694698}},
+  year         = {2021},
+  note         = {Bugzilla contains patches and links to mozilla-central changesets; checkout pre-fix revision for vulnerable code.},
+  urldate      = {2026-01-26}
+}
+
+@misc{cve2021_43538_firefox_notification,
+  title        = {Mozilla Firefox: notification-related race condition (CVE-2021-43538 / Bug 1739091)},
+  howpublished = {\url{https://bugzilla.mozilla.org/show_bug.cgi?id=1739091}},
+  year         = {2021},
+  note         = {Bugzilla contains patches and links to mozilla-central changesets; checkout pre-fix revision for vulnerable code.},
+  urldate      = {2026-01-26}
+}

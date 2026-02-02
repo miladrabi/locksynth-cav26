@@ -1,0 +1,8 @@
+{
+  "traces": [
+    "forall",
+    "forall"
+  ],
+  "traj": "exists",
+  "p": "G(\n  (act_1 == act_2)\n  ->\n  (obs_ch_1 == obs_ch_2)\n)\nand\nG( conflict_1 == 0 )\nand\nG( conflict_2 == 0 )"
+}

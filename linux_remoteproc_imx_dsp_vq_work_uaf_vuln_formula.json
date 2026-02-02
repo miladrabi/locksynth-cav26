@@ -1,0 +1,8 @@
+{
+  "traces": [
+    "forall",
+    "forall"
+  ],
+  "traj": "exists",
+  "p": "G( (work_access_1 == 1) -> (rpmsg_valid_1 == 1) )\n&\nG( (work_access_2 == 1) -> (rpmsg_valid_2 == 1) )\n&\nG( crash_1 == 0 ) & G( crash_2 == 0 )\n&\nG( (stop_req_1 == stop_req_2 & irq_1 == irq_2) -> (crash_1 == crash_2) )"
+}

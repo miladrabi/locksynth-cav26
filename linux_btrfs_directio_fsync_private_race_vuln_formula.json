@@ -1,0 +1,8 @@
+{
+  "traces": [
+    "forall",
+    "forall"
+  ],
+  "traj": "exists",
+  "p": "G( uaf_1 == 0 ) & G( assert_fail_1 == 0 )\n&\nG( uaf_2 == 0 ) & G( assert_fail_2 == 0 )\n&\nG( (fsync_done_1 == 1) -> ((inode_lock_1 == 0) & (private_state_1 == 0)) )\n&\nG( ((fsync_done_1 == 1) & (fsync_done_2 == 1) & (write_inflight_1 == write_inflight_2))\n   -> ((uaf_1 == uaf_2) & (assert_fail_1 == assert_fail_2)) )"
+}

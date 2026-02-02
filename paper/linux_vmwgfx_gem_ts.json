@@ -1,0 +1,236 @@
+{
+  "nthreads": 2,
+  "locks": 1,
+  "shared_vars": [
+    {
+      "name": "gem_alive",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 1
+    },
+    {
+      "name": "gem_id",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 3,
+      "init": 1
+    },
+    {
+      "name": "gem_size",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 8,
+      "init": 2
+    },
+    {
+      "name": "gem_flags",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 8,
+      "init": 0
+    },
+    {
+      "name": "gem_ver",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 10,
+      "init": 0
+    },
+    {
+      "name": "k_secret",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 8,
+      "init": 2
+    },
+    {
+      "name": "o_size",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 8,
+      "init": 0
+    },
+    {
+      "name": "o_flags",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 8,
+      "init": 0
+    },
+    {
+      "name": "o_v1",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 10,
+      "init": 0
+    },
+    {
+      "name": "o_v2",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 10,
+      "init": 0
+    },
+    {
+      "name": "ioctl_inflight",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 0
+    },
+    {
+      "name": "replace_pending",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 0
+    },
+    {
+      "name": "act",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 2,
+      "init": 0
+    }
+  ],
+  "threads": [
+    {
+      "locations": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+      "init_location": 10,
+      "halt_locations": [19],
+      "locals": [],
+      "transitions": [
+        {
+          "src": 10,
+          "dst": 11,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 11,
+          "dst": 12,
+          "guard": "act == 1",
+          "updates": {
+            "ioctl_inflight": "1"
+          }
+        },
+        {
+          "src": 12,
+          "dst": 13,
+          "guard": "ioctl_inflight == 1",
+          "updates": {
+            "o_size": "gem_size",
+            "o_v1": "gem_ver"
+          }
+        },
+        {
+          "src": 13,
+          "dst": 14,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 14,
+          "dst": 15,
+          "guard": "ioctl_inflight == 1",
+          "updates": {
+            "o_flags": "gem_flags",
+            "o_v2": "gem_ver"
+          }
+        },
+        {
+          "src": 15,
+          "dst": 16,
+          "guard": "True",
+          "updates": {
+            "ioctl_inflight": "0"
+          }
+        },
+        {
+          "src": 16,
+          "dst": 11,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 11,
+          "dst": 11,
+          "guard": "act == 2",
+          "updates": {}
+        },
+        {
+          "src": 11,
+          "dst": 19,
+          "guard": "act == 0 and ioctl_inflight == 0",
+          "updates": {}
+        }
+      ]
+    },
+    {
+      "locations": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
+      "init_location": 20,
+      "halt_locations": [29],
+      "locals": [],
+      "transitions": [
+        {
+          "src": 20,
+          "dst": 21,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 21,
+          "dst": 22,
+          "guard": "replace_pending == 0",
+          "updates": {
+            "replace_pending": "1"
+          }
+        },
+        {
+          "src": 22,
+          "dst": 23,
+          "guard": "replace_pending == 1 and gem_alive == 1",
+          "updates": {
+            "gem_alive": "0",
+            "gem_flags": "k_secret",
+            "gem_ver": "gem_ver + 1"
+          }
+        },
+        {
+          "src": 23,
+          "dst": 24,
+          "guard": "gem_alive == 0",
+          "updates": {
+            "gem_id": "gem_id + 1",
+            "gem_size": "256",
+            "gem_flags": "0",
+            "gem_alive": "1",
+            "gem_ver": "gem_ver + 1",
+            "replace_pending": "0"
+          }
+        },
+        {
+          "src": 24,
+          "dst": 25,
+          "guard": "True",
+          "updates": {
+            "k_secret": "(k_secret + 17)"
+          }
+        },
+        {
+          "src": 25,
+          "dst": 21,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 21,
+          "dst": 29,
+          "guard": "act == 0 and replace_pending == 0",
+          "updates": {}
+        }
+      ]
+    }
+  ]
+}

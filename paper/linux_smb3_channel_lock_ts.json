@@ -1,0 +1,244 @@
+{
+  "nthreads": 2,
+  "locks": 1,
+  "shared_vars": [
+    {
+      "name": "sess_alive",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 1
+    },
+    {
+      "name": "sess_channel_idx",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 3,
+      "init": 0
+    },
+    {
+      "name": "num_channels",
+      "sort": "Int",
+      "lo": 1,
+      "hi": 3,
+      "init": 2
+    },
+    {
+      "name": "inflight_req",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 2,
+      "init": 0
+    },
+    {
+      "name": "chosen_ch",
+      "sort": "Int",
+      "lo": -1,
+      "hi": 3,
+      "init": -1
+    },
+    {
+      "name": "obs_ch",
+      "sort": "Int",
+      "lo": -1,
+      "hi": 3,
+      "init": -1
+    },
+    {
+      "name": "conflict",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 0
+    },
+    {
+      "name": "act",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 2,
+      "init": 0
+    }
+  ],
+  "threads": [
+    {
+      "locations": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "init_location": 10,
+      "halt_locations": [
+        19
+      ],
+      "locals": [],
+      "transitions": [
+        {
+          "src": 10,
+          "dst": 11,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 11,
+          "dst": 12,
+          "guard": "act == 1 and inflight_req == 0",
+          "updates": {
+            "inflight_req": "1"
+          }
+        },
+        {
+          "src": 12,
+          "dst": 13,
+          "guard": "inflight_req == 1",
+          "updates": {
+            "chosen_ch": "sess_channel_idx"
+          }
+        },
+        {
+          "src": 13,
+          "dst": 14,
+          "guard": "True",
+          "updates": {
+            "sess_channel_idx": "(sess_channel_idx + 1) % num_channels"
+          }
+        },
+        {
+          "src": 14,
+          "dst": 15,
+          "guard": "True",
+          "updates": {
+            "obs_ch": "chosen_ch"
+          }
+        },
+        {
+          "src": 15,
+          "dst": 16,
+          "guard": "True",
+          "updates": {
+            "inflight_req": "0",
+            "chosen_ch": "-1"
+          }
+        },
+        {
+          "src": 16,
+          "dst": 11,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 11,
+          "dst": 11,
+          "guard": "act == 2",
+          "updates": {}
+        },
+        {
+          "src": 11,
+          "dst": 19,
+          "guard": "act == 0 and inflight_req == 0",
+          "updates": {}
+        }
+      ]
+    },
+    {
+      "locations": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "init_location": 20,
+      "halt_locations": [
+        29
+      ],
+      "locals": [],
+      "transitions": [
+        {
+          "src": 20,
+          "dst": 21,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 21,
+          "dst": 22,
+          "guard": "act == 1 and inflight_req == 0",
+          "updates": {
+            "inflight_req": "2"
+          }
+        },
+        {
+          "src": 22,
+          "dst": 23,
+          "guard": "inflight_req == 2",
+          "updates": {
+            "chosen_ch": "sess_channel_idx"
+          }
+        },
+        {
+          "src": 23,
+          "dst": 24,
+          "guard": "True",
+          "updates": {
+            "sess_channel_idx": "(sess_channel_idx + 1) % num_channels"
+          }
+        },
+        {
+          "src": 24,
+          "dst": 25,
+          "guard": "True",
+          "updates": {
+            "conflict": "(conflict == 1) or (obs_ch == chosen_ch)"
+          }
+        },
+        {
+          "src": 25,
+          "dst": 26,
+          "guard": "True",
+          "updates": {
+            "obs_ch": "chosen_ch"
+          }
+        },
+        {
+          "src": 26,
+          "dst": 27,
+          "guard": "True",
+          "updates": {
+            "inflight_req": "0",
+            "chosen_ch": "-1"
+          }
+        },
+        {
+          "src": 27,
+          "dst": 21,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 21,
+          "dst": 21,
+          "guard": "act == 2",
+          "updates": {}
+        },
+        {
+          "src": 21,
+          "dst": 29,
+          "guard": "act == 0 and inflight_req == 0",
+          "updates": {}
+        }
+      ]
+    }
+  ]
+}

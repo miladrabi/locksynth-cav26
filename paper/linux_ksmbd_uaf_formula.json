@@ -1,0 +1,8 @@
+{
+  "traces": [
+    "forall",
+    "forall"
+  ],
+  "traj": "exists",
+  "p": "G( uaf_1 == 0 ) and G( uaf_2 == 0 )\nand\nG(\n  (act_1 == act_2)\n  ->\n  (close_rc_1 == close_rc_2)\n)"
+}

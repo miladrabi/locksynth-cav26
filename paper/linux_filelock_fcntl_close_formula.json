@@ -1,0 +1,8 @@
+{
+  "traces": [
+    "forall",
+    "forall"
+  ],
+  "traj": "exists",
+  "p": "G( uaf_read_1 == 0 ) and G( uaf_read_2 == 0 )\nand\nG( lock_table_consistent_1 == 1 ) and G( lock_table_consistent_2 == 1 )\nand\nG( (act_1 == act_2) -> (proc_locks_snapshot_1 == proc_locks_snapshot_2) )"
+}

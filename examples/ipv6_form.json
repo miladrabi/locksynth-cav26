@@ -1,0 +1,5 @@
+{
+  "traces": ["forall", "forall"],
+  "traj": "forall",
+  "p": "((hooks_registered_1 == hooks_registered_2) and (rht_alive_gen_1 == rht_alive_gen_2) and (rht_gen_1 == rht_gen_2)) -> ( G( (t1_seen_gen_1 != 0) -> ( (t1_seen_gen_1 == rht_alive_gen_1) U (uaf_1 == 1 or hooks_registered_1 == 1) ) ) and G( (t2_seen_gen_1 != 0) -> ( (t2_seen_gen_1 == rht_alive_gen_1) U (uaf_1 == 1 or hooks_registered_1 == 1) ) ) and G( (t1_seen_gen_2 != 0) -> ( (t1_seen_gen_2 == rht_alive_gen_2) U (uaf_2 == 1 or hooks_registered_2 == 1) ) ) and G( (t2_seen_gen_2 != 0) -> ( (t2_seen_gen_2 == rht_alive_gen_2) U (uaf_2 == 1 or hooks_registered_2 == 1) ) ) and G( ((hooks_registered_1 == 1) and (hooks_registered_2 == 1)) -> (uaf_1 == uaf_2) ) )"
+}

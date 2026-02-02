@@ -1,0 +1,5 @@
+{
+  "traces": ["forall", "forall"],
+  "traj": "forall",
+  "p": "((fault_pending_1 == fault_pending_2) and (dev_in_tree_1 == dev_in_tree_2) and (dev_refcnt_1 == dev_refcnt_2)) -> ( G( (pdev_ptr_t1_1 == 1) -> ( (not (dev_freed_1 == 1)) U (reported_1 == 1 or crash_1 == 1 or pdev_ptr_t1_1 == 0) ) ) and G( (pdev_ptr_t1_2 == 1) -> ( (not (dev_freed_2 == 1)) U (reported_2 == 1 or crash_2 == 1 or pdev_ptr_t1_2 == 0) ) ) and G( ((fault_pending_1 == 0) and (fault_pending_2 == 0)) -> ((reported_1 == reported_2) and (crash_1 == crash_2)) ) )"
+}

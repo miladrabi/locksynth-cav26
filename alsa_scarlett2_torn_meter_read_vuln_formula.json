@@ -1,0 +1,8 @@
+{
+  "traces": [
+    "forall",
+    "forall"
+  ],
+  "traj": "exists",
+  "p": "G( (read_done_1 == 1) -> (torn_1 == 0) )\n&\nG( (read_done_2 == 1) -> (torn_2 == 0) )\n&\nG( ((read_done_1 == 1) & (read_done_2 == 1) & (r_end_epoch_1 == r_end_epoch_2))\n   -> ((r0_1 == r0_2) & (r1_1 == r1_2)) )\n&\nG( ((read_done_1 == 1) & (r_start_epoch_1 == r_end_epoch_1))\n   -> ((r0_epoch_1 == r_start_epoch_1) & (r1_epoch_1 == r_start_epoch_1)) )"
+}

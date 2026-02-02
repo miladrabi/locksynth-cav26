@@ -1,0 +1,8 @@
+{
+  "traces": [
+    "forall",
+    "forall"
+  ],
+  "traj": "exists",
+  "p": "G( panic_1 == 0 ) & G( panic_2 == 0 )\n&\nG( (cmd_set_active_1 == cmd_set_active_2) -> (panic_1 == panic_2) )\n&\nG( (sleep_event_1 != sleep_event_2) -> (panic_1 == 0 & panic_2 == 0) )"
+}

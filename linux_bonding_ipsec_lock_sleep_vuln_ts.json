@@ -1,0 +1,186 @@
+{
+  "name": "linux_bonding_ipsec_lock_sleep_vuln",
+  "nthreads": 2,
+  "locks": 1,
+  "shared_vars": [
+    {
+      "name": "lock0",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 2,
+      "init": 0
+    },
+    {
+      "name": "rtnl",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 0
+    },
+    {
+      "name": "ipsec_lock_held",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 0
+    },
+    {
+      "name": "ipsec_lock_type",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 0
+    },
+    {
+      "name": "cmd_set_active",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 0
+    },
+    {
+      "name": "do_sleep",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 0
+    },
+    {
+      "name": "sleep_event",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 0
+    },
+    {
+      "name": "panic",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 0
+    },
+    {
+      "name": "op_step",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 5,
+      "init": 0
+    }
+  ],
+  "threads": [
+    {
+      "locations": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "init_location": 10,
+      "halt_locations": [
+        16
+      ],
+      "locals": [],
+      "transitions": [
+        {
+          "src": 10,
+          "dst": 11,
+          "guard": "True",
+          "updates": {
+            "cmd_set_active": "1",
+            "panic": "0",
+            "sleep_event": "0",
+            "op_step": "0"
+          }
+        },
+        {
+          "src": 11,
+          "dst": 12,
+          "guard": "rtnl == 0",
+          "updates": {
+            "rtnl": "1",
+            "op_step": "1"
+          }
+        },
+        {
+          "src": 12,
+          "dst": 13,
+          "guard": "ipsec_lock_held == 0",
+          "updates": {
+            "ipsec_lock_held": "1",
+            "op_step": "2"
+          }
+        },
+        {
+          "src": 13,
+          "dst": 14,
+          "guard": "do_sleep == 1",
+          "updates": {
+            "sleep_event": "1",
+            "panic": "(ipsec_lock_type == 0)",
+            "op_step": "3"
+          }
+        },
+        {
+          "src": 13,
+          "dst": 14,
+          "guard": "do_sleep == 0",
+          "updates": {
+            "sleep_event": "0",
+            "panic": "0",
+            "op_step": "3"
+          }
+        },
+        {
+          "src": 14,
+          "dst": 15,
+          "guard": "True",
+          "updates": {
+            "ipsec_lock_held": "0",
+            "op_step": "4"
+          }
+        },
+        {
+          "src": 15,
+          "dst": 16,
+          "guard": "True",
+          "updates": {
+            "rtnl": "0",
+            "cmd_set_active": "0",
+            "op_step": "5"
+          }
+        }
+      ]
+    },
+    {
+      "locations": [
+        20,
+        21,
+        22
+      ],
+      "init_location": 20,
+      "halt_locations": [
+        22
+      ],
+      "locals": [],
+      "transitions": [
+        {
+          "src": 20,
+          "dst": 21,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 21,
+          "dst": 22,
+          "guard": "True",
+          "updates": {
+            "do_sleep": "1"
+          }
+        }
+      ]
+    }
+  ]
+}

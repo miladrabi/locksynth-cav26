@@ -1,0 +1,139 @@
+{
+  "nthreads": 2,
+  "locks": 1,
+  "shared_vars": [
+    { "name": "hooks_registered", "sort": "Int", "lo": 0, "hi": 1, "init": 0 },
+    { "name": "rht_gen", "sort": "Int", "lo": 0, "hi": 3, "init": 1 },
+    { "name": "rht_alive_gen", "sort": "Int", "lo": 0, "hi": 3, "init": 1 },
+    { "name": "t1_seen_gen", "sort": "Int", "lo": 0, "hi": 3, "init": 0 },
+    { "name": "t2_seen_gen", "sort": "Int", "lo": 0, "hi": 3, "init": 0 },
+    { "name": "registering", "sort": "Int", "lo": 0, "hi": 1, "init": 0 },
+    { "name": "uaf", "sort": "Int", "lo": 0, "hi": 1, "init": 0 }
+  ],
+  "threads": [
+    {
+      "locations": [10, 11, 12, 13, 14, 15, 16],
+      "init_location": 10,
+      "halt_locations": [16],
+      "locals": [],
+      "transitions": [
+        { "src": 10, "dst": 11, "guard": "True", "updates": {} },
+
+        {
+          "src": 11,
+          "dst": 16,
+          "guard": "hooks_registered == 1",
+          "updates": {}
+        },
+        {
+          "src": 11,
+          "dst": 12,
+          "guard": "hooks_registered == 0",
+          "updates": {}
+        },
+
+        {
+          "src": 12,
+          "dst": 13,
+          "guard": "True",
+          "updates": { "t1_seen_gen": "rht_gen" }
+        },
+
+        {
+          "src": 13,
+          "dst": 14,
+          "guard": "registering == 0",
+          "updates": { "registering": "1" }
+        },
+        { "src": 13, "dst": 14, "guard": "registering == 1", "updates": {} },
+
+        {
+          "src": 14,
+          "dst": 15,
+          "guard": "True",
+          "updates": {
+            "rht_gen": "rht_gen + 1",
+            "rht_alive_gen": "rht_gen + 1",
+            "hooks_registered": "1",
+            "registering": "0"
+          }
+        },
+
+        {
+          "src": 15,
+          "dst": 16,
+          "guard": "t1_seen_gen == rht_alive_gen",
+          "updates": {}
+        },
+        {
+          "src": 15,
+          "dst": 16,
+          "guard": "not (t1_seen_gen == rht_alive_gen)",
+          "updates": { "uaf": "1" }
+        }
+      ]
+    },
+    {
+      "locations": [20, 21, 22, 23, 24, 25, 26],
+      "init_location": 20,
+      "halt_locations": [26],
+      "locals": [],
+      "transitions": [
+        { "src": 20, "dst": 21, "guard": "True", "updates": {} },
+
+        {
+          "src": 21,
+          "dst": 26,
+          "guard": "hooks_registered == 1",
+          "updates": {}
+        },
+        {
+          "src": 21,
+          "dst": 22,
+          "guard": "hooks_registered == 0",
+          "updates": {}
+        },
+
+        {
+          "src": 22,
+          "dst": 23,
+          "guard": "True",
+          "updates": { "t2_seen_gen": "rht_gen" }
+        },
+
+        {
+          "src": 23,
+          "dst": 24,
+          "guard": "registering == 0",
+          "updates": { "registering": "1" }
+        },
+        { "src": 23, "dst": 24, "guard": "registering == 1", "updates": {} },
+
+        {
+          "src": 24,
+          "dst": 25,
+          "guard": "True",
+          "updates": {
+            "rht_gen": "rht_gen + 1",
+            "rht_alive_gen": "rht_gen + 1",
+            "hooks_registered": "1",
+            "registering": "0"
+          }
+        },
+
+        {
+          "src": 25,
+          "dst": 26,
+          "guard": "t2_seen_gen == rht_alive_gen",
+          "updates": {}
+        },
+        {
+          "src": 25,
+          "dst": 26,
+          "guard": "not (t2_seen_gen == rht_alive_gen)",
+          "updates": { "uaf": "1" }
+        }
+      ]
+    }
+  ]
+}

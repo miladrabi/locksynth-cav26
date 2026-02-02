@@ -1,0 +1,288 @@
+{
+  "nthreads": 2,
+  "locks": 1,
+  "shared_vars": [
+    {
+      "name": "top_origin",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 2,
+      "init": 0
+    },
+    {
+      "name": "req_origin",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 2,
+      "init": 0
+    },
+    {
+      "name": "req_ptrlock",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 0
+    },
+    {
+      "name": "switch_pending",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 0
+    },
+    {
+      "name": "grant_pending",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 0
+    },
+    {
+      "name": "ptrlock_owner",
+      "sort": "Int",
+      "lo": -1,
+      "hi": 2,
+      "init": -1
+    },
+    {
+      "name": "ptrlock_active",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 0
+    },
+    {
+      "name": "ui_cursor_hidden",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 0
+    },
+    {
+      "name": "obs_owner",
+      "sort": "Int",
+      "lo": -1,
+      "hi": 2,
+      "init": -1
+    },
+    {
+      "name": "obs_hidden",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 0
+    },
+    {
+      "name": "act",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 3,
+      "init": 0
+    }
+  ],
+  "threads": [
+    {
+      "locations": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "init_location": 10,
+      "halt_locations": [
+        19
+      ],
+      "locals": [],
+      "transitions": [
+        {
+          "src": 10,
+          "dst": 11,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 11,
+          "dst": 12,
+          "guard": "act == 1",
+          "updates": {
+            "req_origin": "top_origin",
+            "req_ptrlock": "1",
+            "grant_pending": "1"
+          }
+        },
+        {
+          "src": 11,
+          "dst": 13,
+          "guard": "act == 2",
+          "updates": {
+            "switch_pending": "1"
+          }
+        },
+        {
+          "src": 11,
+          "dst": 14,
+          "guard": "act == 3",
+          "updates": {}
+        },
+        {
+          "src": 13,
+          "dst": 15,
+          "guard": "switch_pending == 1 and top_origin == 0",
+          "updates": {
+            "top_origin": "1",
+            "switch_pending": "0"
+          }
+        },
+        {
+          "src": 13,
+          "dst": 15,
+          "guard": "switch_pending == 1 and top_origin == 1",
+          "updates": {
+            "top_origin": "0",
+            "switch_pending": "0"
+          }
+        },
+        {
+          "src": 13,
+          "dst": 15,
+          "guard": "switch_pending == 1 and not (top_origin == 0) and not (top_origin == 1)",
+          "updates": {
+            "top_origin": "0",
+            "switch_pending": "0"
+          }
+        },
+        {
+          "src": 12,
+          "dst": 16,
+          "guard": "True",
+          "updates": {
+            "obs_owner": "ptrlock_owner",
+            "obs_hidden": "ui_cursor_hidden"
+          }
+        },
+        {
+          "src": 14,
+          "dst": 16,
+          "guard": "True",
+          "updates": {
+            "obs_owner": "ptrlock_owner",
+            "obs_hidden": "ui_cursor_hidden"
+          }
+        },
+        {
+          "src": 15,
+          "dst": 16,
+          "guard": "True",
+          "updates": {
+            "obs_owner": "ptrlock_owner",
+            "obs_hidden": "ui_cursor_hidden"
+          }
+        },
+        {
+          "src": 16,
+          "dst": 11,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 11,
+          "dst": 19,
+          "guard": "act == 0 and grant_pending == 0 and switch_pending == 0",
+          "updates": {}
+        }
+      ]
+    },
+    {
+      "locations": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "init_location": 20,
+      "halt_locations": [
+        29
+      ],
+      "locals": [],
+      "transitions": [
+        {
+          "src": 20,
+          "dst": 21,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 21,
+          "dst": 21,
+          "guard": "grant_pending == 0",
+          "updates": {}
+        },
+        {
+          "src": 21,
+          "dst": 22,
+          "guard": "grant_pending == 1 and req_ptrlock == 1",
+          "updates": {
+            "ptrlock_owner": "req_origin",
+            "ptrlock_active": "1",
+            "ui_cursor_hidden": "1"
+          }
+        },
+        {
+          "src": 22,
+          "dst": 23,
+          "guard": "True",
+          "updates": {
+            "grant_pending": "0",
+            "req_ptrlock": "0"
+          }
+        },
+        {
+          "src": 23,
+          "dst": 24,
+          "guard": "ptrlock_active == 1 and not (ptrlock_owner == top_origin)",
+          "updates": {
+            "ptrlock_active": "0",
+            "ptrlock_owner": "-1",
+            "ui_cursor_hidden": "0"
+          }
+        },
+        {
+          "src": 23,
+          "dst": 25,
+          "guard": "ptrlock_active == 1 and (ptrlock_owner == top_origin)",
+          "updates": {}
+        },
+        {
+          "src": 24,
+          "dst": 21,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 25,
+          "dst": 21,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 21,
+          "dst": 29,
+          "guard": "act == 0 and grant_pending == 0",
+          "updates": {}
+        }
+      ]
+    }
+  ]
+}

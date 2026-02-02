@@ -1,0 +1,5 @@
+{
+  "traces": ["forall", "forall"],
+  "traj": "forall",
+  "p": "((scanning_1 == scanning_2) and (hw_scan_req_state_1 == hw_scan_req_state_2)) -> ( G( (passed_check_t1_1 == 1) -> ( (hw_scan_req_state_1 == 1) U (completion_called_1 == 1 or crash_1 == 1 or scanning_1 == 0) ) ) and G( (passed_check_t1_2 == 1) -> ( (hw_scan_req_state_2 == 1) U (completion_called_2 == 1 or crash_2 == 1 or scanning_2 == 0) ) ) and G( ((scanning_1 == 0) and (scanning_2 == 0)) -> ((completion_called_1 == completion_called_2) and (crash_1 == crash_2)) ) )"
+}

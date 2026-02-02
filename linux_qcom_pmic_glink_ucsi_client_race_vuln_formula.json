@@ -1,0 +1,8 @@
+{
+  "traces": [
+    "forall",
+    "forall"
+  ],
+  "traj": "exists",
+  "p": "G( (send_call_1 == 1) -> (client_ptr_1 == 1) )\n&\nG( (send_call_2 == 1) -> (client_ptr_2 == 1) )\n&\nG( crash_1 == 0 ) & G( crash_2 == 0 )\n&\nG( (pdr_notify_1 == pdr_notify_2) -> (ucsi_ready_1 == ucsi_ready_2) )"
+}

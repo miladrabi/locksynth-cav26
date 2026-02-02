@@ -1,0 +1,282 @@
+{
+  "nthreads": 3,
+  "locks": 1,
+  "shared_vars": [
+    {
+      "name": "file_open",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 1
+    },
+    {
+      "name": "closing",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 0
+    },
+    {
+      "name": "lock_present",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 0
+    },
+    {
+      "name": "lock_owner",
+      "sort": "Int",
+      "lo": -1,
+      "hi": 2,
+      "init": -1
+    },
+    {
+      "name": "lock_removed_ok",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 1
+    },
+    {
+      "name": "lock_table_consistent",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 1
+    },
+    {
+      "name": "uaf_read",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 1,
+      "init": 0
+    },
+    {
+      "name": "proc_locks_snapshot",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 2,
+      "init": 0
+    },
+    {
+      "name": "act",
+      "sort": "Int",
+      "lo": 0,
+      "hi": 4,
+      "init": 0
+    }
+  ],
+  "threads": [
+    {
+      "locations": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "init_location": 10,
+      "halt_locations": [
+        19
+      ],
+      "locals": [],
+      "transitions": [
+        {
+          "src": 10,
+          "dst": 11,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 11,
+          "dst": 12,
+          "guard": "act == 1 and file_open == 1",
+          "updates": {
+            "lock_present": "1",
+            "lock_owner": "0",
+            "lock_table_consistent": "1"
+          }
+        },
+        {
+          "src": 12,
+          "dst": 13,
+          "guard": "closing == 1",
+          "updates": {}
+        },
+        {
+          "src": 12,
+          "dst": 14,
+          "guard": "closing == 0",
+          "updates": {}
+        },
+        {
+          "src": 13,
+          "dst": 15,
+          "guard": "True",
+          "updates": {
+            "lock_removed_ok": "0",
+            "lock_table_consistent": "0"
+          }
+        },
+        {
+          "src": 14,
+          "dst": 11,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 15,
+          "dst": 11,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 11,
+          "dst": 11,
+          "guard": "act == 4",
+          "updates": {}
+        },
+        {
+          "src": 11,
+          "dst": 19,
+          "guard": "act == 0",
+          "updates": {}
+        }
+      ]
+    },
+    {
+      "locations": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "init_location": 20,
+      "halt_locations": [
+        29
+      ],
+      "locals": [],
+      "transitions": [
+        {
+          "src": 20,
+          "dst": 21,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 21,
+          "dst": 22,
+          "guard": "act == 2 and file_open == 1",
+          "updates": {
+            "closing": "1"
+          }
+        },
+        {
+          "src": 22,
+          "dst": 23,
+          "guard": "True",
+          "updates": {
+            "file_open": "0"
+          }
+        },
+        {
+          "src": 23,
+          "dst": 24,
+          "guard": "True",
+          "updates": {
+            "closing": "0"
+          }
+        },
+        {
+          "src": 24,
+          "dst": 21,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 21,
+          "dst": 21,
+          "guard": "act == 4",
+          "updates": {}
+        },
+        {
+          "src": 21,
+          "dst": 29,
+          "guard": "act == 0",
+          "updates": {}
+        }
+      ]
+    },
+    {
+      "locations": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "init_location": 30,
+      "halt_locations": [
+        39
+      ],
+      "locals": [],
+      "transitions": [
+        {
+          "src": 30,
+          "dst": 31,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 31,
+          "dst": 32,
+          "guard": "act == 3",
+          "updates": {}
+        },
+        {
+          "src": 32,
+          "dst": 33,
+          "guard": "True",
+          "updates": {
+            "uaf_read": "(uaf_read == 1) or (lock_table_consistent == 0 and file_open == 0)",
+            "proc_locks_snapshot": "lock_present + (lock_table_consistent == 0) * 1"
+          }
+        },
+        {
+          "src": 33,
+          "dst": 31,
+          "guard": "True",
+          "updates": {}
+        },
+        {
+          "src": 31,
+          "dst": 31,
+          "guard": "act == 4",
+          "updates": {}
+        },
+        {
+          "src": 31,
+          "dst": 39,
+          "guard": "act == 0",
+          "updates": {}
+        }
+      ]
+    }
+  ]
+}

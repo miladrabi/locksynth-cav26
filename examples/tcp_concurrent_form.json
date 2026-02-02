@@ -1,0 +1,5 @@
+{
+  "traces": ["forall", "forall"],
+  "traj": "forall",
+  "p": "((tw_count_1 == tw_count_2) and (tw_refcnt_1 == tw_refcnt_2)) -> ( G( (purge_step_1 == 1) -> (tw_refcnt_1 >= 0) ) and G( (purge_step_2 == 1) -> (tw_refcnt_2 >= 0) ) and G( ((tw_refcnt_1 == 0) and (tw_refcnt_2 == 0)) -> (warn_1 == warn_2) ) and G( (warn_1 == 0) -> (tw_refcnt_1 == 0 -> G(tw_refcnt_1 == 0)) ) and G( (warn_2 == 0) -> (tw_refcnt_2 == 0 -> G(tw_refcnt_2 == 0)) ) )"
+}

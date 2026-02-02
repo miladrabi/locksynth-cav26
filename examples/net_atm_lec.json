@@ -1,0 +1,99 @@
+{
+  "nthreads": 2,
+  "locks": 1,
+  "shared_vars": [
+    { "name": "dev_lec_ptr", "sort": "Int", "lo": 0, "hi": 1, "init": 0 },
+    { "name": "netdev_state", "sort": "Int", "lo": 0, "hi": 1, "init": 0 },
+    { "name": "register_ok", "sort": "Int", "lo": 0, "hi": 1, "init": 0 },
+    { "name": "ioctl_cmd_attach", "sort": "Int", "lo": 0, "hi": 1, "init": 1 },
+    { "name": "ioctl_cmd_query", "sort": "Int", "lo": 0, "hi": 1, "init": 1 },
+    { "name": "crash", "sort": "Int", "lo": 0, "hi": 1, "init": 0 }
+  ],
+  "threads": [
+    {
+      "locations": [10, 11, 12, 13, 14, 15, 16],
+      "init_location": 10,
+      "halt_locations": [16],
+      "locals": [],
+      "transitions": [
+        { "src": 10, "dst": 11, "guard": "True", "updates": {} },
+        {
+          "src": 11,
+          "dst": 16,
+          "guard": "ioctl_cmd_attach == 0",
+          "updates": {}
+        },
+
+        {
+          "src": 11,
+          "dst": 12,
+          "guard": "ioctl_cmd_attach == 1",
+          "updates": { "netdev_state": "1", "dev_lec_ptr": "1" }
+        },
+
+        { "src": 12, "dst": 13, "guard": "True", "updates": {} },
+
+        {
+          "src": 13,
+          "dst": 14,
+          "guard": "register_ok == 1",
+          "updates": { "ioctl_cmd_attach": "0" }
+        },
+
+        {
+          "src": 13,
+          "dst": 15,
+          "guard": "register_ok == 0",
+          "updates": { "netdev_state": "0", "ioctl_cmd_attach": "0" }
+        },
+
+        { "src": 15, "dst": 16, "guard": "True", "updates": {} }
+      ]
+    },
+    {
+      "locations": [20, 21, 22, 23, 24, 25],
+      "init_location": 20,
+      "halt_locations": [25],
+      "locals": [],
+      "transitions": [
+        { "src": 20, "dst": 21, "guard": "True", "updates": {} },
+        {
+          "src": 21,
+          "dst": 25,
+          "guard": "ioctl_cmd_query == 0",
+          "updates": {}
+        },
+
+        {
+          "src": 21,
+          "dst": 22,
+          "guard": "ioctl_cmd_query == 1",
+          "updates": {}
+        },
+
+        {
+          "src": 22,
+          "dst": 23,
+          "guard": "dev_lec_ptr == 1 and netdev_state == 1",
+          "updates": {}
+        },
+        {
+          "src": 22,
+          "dst": 23,
+          "guard": "dev_lec_ptr == 1 and netdev_state == 0",
+          "updates": { "crash": "1" }
+        },
+        { "src": 22, "dst": 23, "guard": "dev_lec_ptr == 0", "updates": {} },
+
+        {
+          "src": 23,
+          "dst": 24,
+          "guard": "True",
+          "updates": { "ioctl_cmd_query": "0" }
+        },
+
+        { "src": 24, "dst": 25, "guard": "True", "updates": {} }
+      ]
+    }
+  ]
+}

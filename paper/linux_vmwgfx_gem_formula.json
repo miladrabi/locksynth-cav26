@@ -1,0 +1,8 @@
+{
+  "traces": [
+    "forall",
+    "exists"
+  ],
+  "traj": "exists",
+  "p": "(k_secret_1 != k_secret_2)\nand\nG(\n  (o_size_1 == o_size_2)\n  and\n  (o_flags_1 == o_flags_2)\n)\nand\nG(\n  (o_v1_1 == o_v2_1)  /* atomic snapshot requirement */\n  and\n  (o_v1_2 == o_v2_2)\n)"
+}

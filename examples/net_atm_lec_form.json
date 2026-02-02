@@ -1,0 +1,5 @@
+{
+  "traces": ["forall", "forall"],
+  "traj": "forall",
+  "p": "((ioctl_cmd_attach_1 == ioctl_cmd_attach_2) and (ioctl_cmd_query_1 == ioctl_cmd_query_2)) -> ( G( (dev_lec_ptr_1 == 1) -> (netdev_state_1 == 1) ) and G( (dev_lec_ptr_2 == 1) -> (netdev_state_2 == 1) ) and G( ((ioctl_cmd_attach_1 == 0) and (ioctl_cmd_query_1 == 0) and (ioctl_cmd_attach_2 == 0) and (ioctl_cmd_query_2 == 0)) -> ((crash_1 == crash_2) and ((dev_lec_ptr_1 == 1 and netdev_state_1 == 0) == (dev_lec_ptr_2 == 1 and netdev_state_2 == 0))) ) )"
+}

@@ -1,0 +1,8 @@
+{
+  "traces": [
+    "forall",
+    "exists"
+  ],
+  "traj": "exists",
+  "p": "/* linearizability as trace refinement: concurrent (is_seq=0) has a matching sequential (is_seq=1) */\n(is_seq_1 == 0) and (is_seq_2 == 1)\nand\nG(\n  (inv_pushR_1 == inv_pushR_2)\n  and (ret_pushR_1 == ret_pushR_2)\n  and (inv_popR_1 == inv_popR_2)\n  and (ret_popR_1 == ret_popR_2)\n)"
+}

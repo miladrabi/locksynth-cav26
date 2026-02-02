@@ -1,0 +1,62 @@
+{
+  "alsa_scarlett2_torn_meter_read_vuln": {
+    "lock_name": "data_mutex",
+    "thread1_writer": {
+      "acquire_before_location": 12,
+      "release_after_location": 14,
+      "protects": "updates to meter0/meter1 and m*_epoch/epoch"
+    },
+    "thread2_reader": {
+      "acquire_before_location": 22,
+      "release_after_location": 24,
+      "protects": "atomic snapshot read of meters and epochs"
+    }
+  },
+  "linux_bonding_ipsec_lock_sleep_vuln": {
+    "lock_name": "ipsec_lock (replace spinlock with mutex)",
+    "thread1_bond_change_active_slave": {
+      "acquire_before_location": 12,
+      "release_after_location": 14,
+      "protects": "xfrmdev state update; allows sleeping"
+    }
+  },
+  "linux_remoteproc_imx_dsp_vq_work_uaf_vuln": {
+    "lock_name": "vq_lock",
+    "thread1_stop": {
+      "acquire_before_location": 11,
+      "release_after_location": 13,
+      "protects": "state/rpmsg_valid updates"
+    },
+    "thread2_vq_work": {
+      "acquire_before_location": 22,
+      "release_after_location": 24,
+      "protects": "work_access and rpmsg dereference"
+    }
+  },
+  "linux_qcom_pmic_glink_ucsi_client_race_vuln": {
+    "lock_name": "client_lock",
+    "thread1_init": {
+      "acquire_before_location": 11,
+      "release_after_location": 14,
+      "protects": "client_ptr publication"
+    },
+    "thread2_pdr_work": {
+      "acquire_before_location": 22,
+      "release_after_location": 24,
+      "protects": "send_call uses client_ptr"
+    }
+  },
+  "linux_btrfs_directio_fsync_private_race_vuln": {
+    "lock_name": "file_private_lock",
+    "thread1_direct_write": {
+      "acquire_before_location": 12,
+      "release_after_location": 14,
+      "protects": "private_state and skip_inode_lock"
+    },
+    "thread2_fsync": {
+      "acquire_before_location": 21,
+      "release_after_location": 23,
+      "protects": "fsync_seen_private / skip decision and inode lock discipline"
+    }
+  }
+}
